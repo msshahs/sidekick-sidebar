@@ -1,0 +1,4 @@
+{ "version": 1, "rules": [
+  { "id": "r1", "destination": {"space": {"_0": {"mostRecent": {}}}},
+    "sourceComponents": [ {"id": "c1", "componentType": {"urlMatch": {"_1": "docs.google.com", "_0": {"contains": {}}}}} ] }
+] }

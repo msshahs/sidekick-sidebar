@@ -1,0 +1,253 @@
+{
+ "version": 1,
+ "sidebarSyncState": {
+  "items": [],
+  "spaceModels": []
+ },
+ "sidebar": {
+  "containers": [
+   {
+    "global": {}
+   },
+   {
+    "topAppsContainerIDs": [
+     {
+      "default": true
+     },
+     "favDefault",
+     {
+      "custom": {
+       "_0": {
+        "directoryBasename": "Profile 2"
+       }
+      }
+     },
+     "favP2"
+    ],
+    "spaces": [
+     "work",
+     {
+      "id": "work",
+      "title": "Work",
+      "profile": {
+       "default": true
+      },
+      "containerIDs": [
+       "pinned",
+       "workPinned",
+       "unpinned",
+       "workToday"
+      ],
+      "customInfo": {
+       "iconType": {
+        "icon": "grid"
+       },
+       "windowTheme": {
+        "primaryColorPalette": {
+         "shaded": {
+          "red": -0.01,
+          "green": 0.05,
+          "blue": 0.26,
+          "alpha": 1
+         }
+        },
+        "background": {
+         "single": {
+          "_0": {
+           "contentOverBackgroundAppearance": "dark"
+          }
+         }
+        }
+       }
+      }
+     },
+     "personal",
+     {
+      "id": "personal",
+      "title": "Personal",
+      "profile": {
+       "custom": {
+        "_0": {
+         "directoryBasename": "Profile 2"
+        }
+       }
+      },
+      "containerIDs": [
+       "pinned",
+       "persPinned",
+       "unpinned",
+       "persToday"
+      ],
+      "customInfo": {
+       "iconType": {
+        "icon": "book"
+       }
+      }
+     }
+    ],
+    "items": [
+     "docs",
+     {
+      "id": "docs",
+      "parentID": "workPinned",
+      "title": "Docs",
+      "childrenIds": [
+       "b",
+       "a",
+       "sub"
+      ],
+      "data": {
+       "list": {}
+      }
+     },
+     "a",
+     {
+      "id": "a",
+      "parentID": "docs",
+      "title": "Alpha",
+      "data": {
+       "tab": {
+        "savedURL": "https://alpha.example.com/x",
+        "savedTitle": "Alpha saved"
+       }
+      }
+     },
+     "b",
+     {
+      "id": "b",
+      "parentID": "docs",
+      "title": null,
+      "data": {
+       "tab": {
+        "savedURL": "https://beta.example.com/",
+        "savedTitle": "Beta"
+       }
+      }
+     },
+     "sub",
+     {
+      "id": "sub",
+      "parentID": "docs",
+      "title": "Sub",
+      "childrenIds": [
+       "c"
+      ],
+      "data": {
+       "itemContainer": {}
+      }
+     },
+     "c",
+     {
+      "id": "c",
+      "parentID": "sub",
+      "title": "Gamma",
+      "data": {
+       "tab": {
+        "savedURL": "https://gamma.example.com/"
+       }
+      }
+     },
+     "split",
+     {
+      "id": "split",
+      "parentID": "workToday",
+      "childrenIds": [
+       "d",
+       "e"
+      ],
+      "data": {
+       "splitView": {}
+      }
+     },
+     "d",
+     {
+      "id": "d",
+      "parentID": "split",
+      "title": "Left",
+      "data": {
+       "tab": {
+        "savedURL": "https://left.example.com/"
+       }
+      }
+     },
+     "e",
+     {
+      "id": "e",
+      "parentID": "split",
+      "title": "Right",
+      "data": {
+       "tab": {
+        "savedURL": "https://right.example.com/"
+       }
+      }
+     },
+     "welcome",
+     {
+      "id": "welcome",
+      "parentID": "workToday",
+      "title": "Getting Started",
+      "data": {
+       "welcomeToArc": {}
+      }
+     },
+     "f",
+     {
+      "id": "f",
+      "parentID": "persToday",
+      "title": "Recipes",
+      "data": {
+       "tab": {
+        "savedURL": "https://food.example.com/"
+       }
+      }
+     },
+     "fav1",
+     {
+      "id": "fav1",
+      "parentID": "favDefault",
+      "title": "Calendar",
+      "data": {
+       "tab": {
+        "savedURL": "https://calendar.example.com/"
+       }
+      }
+     },
+     "fav2",
+     {
+      "id": "fav2",
+      "parentID": "favP2",
+      "title": "Music",
+      "data": {
+       "tab": {
+        "savedURL": "https://music.example.com/"
+       }
+      }
+     },
+     "favDefault",
+     {
+      "id": "favDefault",
+      "parentID": null,
+      "childrenIds": [
+       "fav3",
+       "fav1"
+      ],
+      "data": {
+       "itemContainer": {}
+      }
+     },
+     "fav3",
+     {
+      "id": "fav3",
+      "parentID": "favDefault",
+      "title": "Mail",
+      "data": {
+       "tab": {
+        "savedURL": "https://mail.example.com/"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

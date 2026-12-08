@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="800" viewBox="0 0 660 400">
+  <!-- Sidekick Sidebar DMG window: soft sky-to-paper wash, one sidebar glyph. Icon slots: app (170,200), Applications (490,200). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EAF0FA"/><stop offset="1" stop-color="#FBFAF7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.08" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="#8FA8FF" stop-opacity="0.28"/><stop offset="1" stop-color="#8FA8FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arrow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9AA9C7"/><stop offset="1" stop-color="#5D6B8A"/>
+    </linearGradient>
+  </defs>
+  <rect width="660" height="400" fill="url(#bg)"/>
+  <rect width="660" height="400" fill="url(#glow)"/>
+  <g transform="translate(314 46)">
+    <rect width="32" height="26" rx="6" fill="none" stroke="#5D6B8A" stroke-width="2.5"/>
+    <rect x="4" y="4" width="9" height="18" rx="2.5" fill="#5D6B8A"/>
+  </g>
+  <text x="330" y="112" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', Helvetica, sans-serif"
+        font-size="22" font-weight="700" fill="#1F2533">Drag Sidekick Sidebar to Applications</text>
+  <path d="M252 200 Q330 172 400 200" fill="none" stroke="url(#arrow)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M392 186 L410 203 L387 210" fill="none" stroke="#5D6B8A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="330" y="360" text-anchor="middle" font-family="-apple-system, Helvetica, sans-serif" font-size="12"
+        fill="#5A6070">Free and open source · your tabs and data stay on your Mac</text>
+</svg>

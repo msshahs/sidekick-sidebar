@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>com.howappsrun.SidekickSidebar</string>
+	<key>CFBundleName</key>
+	<string>Sidekick Sidebar</string>
+	<key>CFBundleDisplayName</key>
+	<string>Sidekick Sidebar</string>
+	<key>CFBundleExecutable</key>
+	<string>SidekickSidebar</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.1</string>
+	<key>CFBundleVersion</key>
+	<string>2</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>15.0</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Free and open source (MIT). Everything stays on your Mac.</string>
+	<key>SUFeedURL</key>
+	<string>https://sidekick.howappsrun.com/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>3MTK5dMNo23v1VjXP16KLxiQs7MV1IEaVyDw8UEtB5Y=</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+</dict>
+</plist>

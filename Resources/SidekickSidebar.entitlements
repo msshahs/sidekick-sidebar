@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- No entitlements. Not sandboxed: the app reads Arc's sidebar file to import it and talks to Chrome's helper
+	     over a local socket. -->
+</dict>
+</plist>
