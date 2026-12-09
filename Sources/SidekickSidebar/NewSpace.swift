@@ -225,6 +225,7 @@ struct ThemePicker: View {
   @Binding var swatch: UInt32?
   @Binding var mode: Int
   @State private var page = 0
+  @State private var code = ""
   static let pages = ThemeColors.swatches
 
   var body: some View {
@@ -250,11 +251,24 @@ struct ThemePicker: View {
         Image(systemName: "chevron.right").frame(width: 24).contentShape(Rectangle()).onTapGesture { page = (page + 1) % Self.pages.count }
       }
       Text(Self.pages[page].0).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.6))
+      HStack(spacing: 8) {
+        Text("Colour code").font(.system(size: 12)).foregroundStyle(.white.opacity(0.7))
+        TextField("#444e6c", text: $code)
+          .textFieldStyle(.roundedBorder).frame(width: 110).font(.system(size: 12, design: .monospaced))
+          .onSubmit { if let h = ThemeColors.parseHex(code) { swatch = h } }
+          .accessibilityLabel("Colour code, like #444e6c")
+        Button("Use") { if let h = ThemeColors.parseHex(code) { swatch = h } }
+          .disabled(ThemeColors.parseHex(code) == nil)
+      }
     }
     .padding(21).frame(width: 382)
     .foregroundStyle(.white).environment(\.colorScheme, .dark)
     .presentationBackground(Color(hex: 0x26252E)) // Arc's editor is dark whatever the Space colour
-    .onAppear { if let swatch, let p = Self.pages.firstIndex(where: { $0.colors.contains(swatch) }) { page = p } }
+    .onAppear {
+      if let swatch { code = String(format: "#%06x", swatch) }
+      if let swatch, let p = Self.pages.firstIndex(where: { $0.colors.contains(swatch) }) { page = p }
+    }
+    .onChange(of: swatch) { _, s in if let s, ThemeColors.parseHex(code) != s { code = String(format: "#%06x", s) } }
   }
 
   static let modes: [(symbol: String, help: String)] = [

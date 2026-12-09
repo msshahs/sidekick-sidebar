@@ -185,7 +185,9 @@ private struct Parser {
       let info = v["customInfo"] as? JSON ?? [:]
       let theme = info["windowTheme"] as? JSON ?? [:]
       let shaded = (theme["primaryColorPalette"] as? JSON)?["shaded"] as? JSON
-      let appearance = ((theme["background"] as? JSON)?["single"] as? JSON).flatMap { $0["_0"] as? JSON }?["contentOverBackgroundAppearance"] as? String
+      let single = ((theme["background"] as? JSON)?["single"] as? JSON).flatMap { $0["_0"] as? JSON }
+      let appearance = single?["contentOverBackgroundAppearance"] as? String
+      let vibrant = single?["isVibrant"] as? Bool ?? false
       let icon = info["iconType"] as? JSON
       return Space(
         id: v["id"] as! String,
@@ -193,7 +195,8 @@ private struct Parser {
         icon: (icon?["icon"] ?? icon?["emoji_v2"]) as? String,
         color: shaded.map { c in
           func ch(_ k: String) -> Double { min(1, max(0, (c[k] as? Double) ?? 0)) } // Arc uses extended sRGB, can dip below 0
-          return RGB(r: ch("red"), g: ch("green"), b: ch("blue"))
+          let c = RGB(r: ch("red"), g: ch("green"), b: ch("blue"))
+          return vibrant && appearance == "dark" ? ThemeColors.arcVibrant(c) : c // as Arc shows it on screen
         },
         dark: appearance == "dark",
         profile: Self.profileName(v["profile"]),

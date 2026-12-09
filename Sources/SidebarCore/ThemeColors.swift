@@ -35,6 +35,19 @@ public struct ThemeColors: Equatable, Sendable {
     [c.r, c.g, c.b].reduce(UInt32(0)) { $0 << 8 | UInt32((min(1, max(0, $1)) * 255).rounded()) }
   }
 
+  /// A colour code typed in the theme picker: "#444e6c", "444E6C" or the short "#46c". nil if it isn't one.
+  public static func parseHex(_ text: String) -> UInt32? {
+    var t = text.trimmingCharacters(in: .whitespacesAndNewlines)
+    if t.hasPrefix("#") { t.removeFirst() }
+    if t.count == 3 { t = t.map { "\($0)\($0)" }.joined() }
+    guard t.count == 6, t.allSatisfy(\.isHexDigit) else { return nil }
+    return UInt32(t, radix: 16)
+  }
+
+  /// Arc draws a "vibrant" dark Space see-through over a light frost, so it shows lighter than its stored colour
+  /// (stored #000c41 shows as about #444e6c). shortcut: one fixed lift measured on one Space; refine with more samples.
+  public static func arcVibrant(_ c: RGB) -> RGB { blend(white, c, 0.27) }
+
   /// The theme picker's "auto": a dark colour gets a dark Space (white text), a light one a light Space.
   public static func autoDark(_ c: RGB) -> Bool { 0.299 * c.r + 0.587 * c.g + 0.114 * c.b < 0.55 }
 

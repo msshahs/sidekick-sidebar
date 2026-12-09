@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.2] - 2026-12-08
+
+- Theme editor: type a colour code (like #444e6c) to use any colour. Dark colours show exactly as typed.
+- Import from Arc: Arc's see-through dark Spaces now come in as light as Arc shows them, not as their darker saved colour.
+
 ## [1.0.1] - 2026-12-07
 
 - Safari support is removed (it crashed on some Macs): Sidekick Sidebar works with Chrome only. Saved Safari Spaces

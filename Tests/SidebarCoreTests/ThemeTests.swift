@@ -88,3 +88,23 @@ import Testing
     }
   }
 }
+
+@Suite struct ColourCodeTests {
+  @Test func parsesTypedCodes() {
+    #expect(ThemeColors.parseHex("#444e6c") == 0x444E6C)
+    #expect(ThemeColors.parseHex(" 444E6C ") == 0x444E6C)
+    #expect(ThemeColors.parseHex("#46c") == 0x4466CC)
+    for bad in ["", "#", "44e6c", "#444e6g", "#444e6c0", "blue"] { #expect(ThemeColors.parseHex(bad) == nil) }
+  }
+
+  @Test func typedDarkCodeShowsExactly() {
+    let c = ThemeColors.rgb(0x444E6C), t = ThemeColors.choice(swatch: 0x444E6C, mode: 0)
+    #expect(t.dark)
+    #expect(ThemeColors.hex(ThemeColors.of(color: t.color, dark: t.dark, systemDark: false).background) == ThemeColors.hex(c))
+  }
+
+  @Test func arcVibrantDarkMatchesWhatArcShows() {
+    let shown = ThemeColors.arcVibrant(ThemeColors.rgb(0x000C41)), want = ThemeColors.rgb(0x444E6C) // sampled from Arc
+    for (a, b) in [(shown.r, want.r), (shown.g, want.g), (shown.b, want.b)] { #expect(abs(a - b) * 255 <= 10) }
+  }
+}
